@@ -1,0 +1,63 @@
+cover_song_research_task:
+  description: >
+    Conduct comprehensive research about the original song "{song_name}" with focus on cover song optimization. Gather information including:
+    - Original artist name, biography, and song significance in their discography
+    - Song release date, original album, chart performance, and awards
+    - Genre, musical characteristics, key, tempo, and structure
+    - Original production details, songwriters, and composers
+    - Cultural impact, memorable performances, and song legacy
+    - Popular cover versions by notable artists and their unique approaches
+    - Cover-specific keywords and search terms people use
+    - Best practices for cover song attribution and copyright compliance
+    - What makes successful cover versions stand out on YouTube
+    - Cover song trends and audience preferences for {current_year}
+    Make sure to find accurate information about both the original and cover song landscape.
+  expected_output: >
+    A comprehensive research report optimized for cover songs with these sections:
+    1. Original Song Information (title, artist, release details, chart performance)
+    2. Musical Analysis (genre, key, tempo, structure, notable elements)
+    3. Original Artist Background and Song Context
+    4. Cultural Impact and Legacy of the Original
+    5. Notable Cover Versions and Their Success Factors
+    6. Cover-Specific SEO Keywords and Search Terms
+    7. Attribution Requirements and Copyright Guidelines
+    8. Cover Song Trends and Audience Insights for {current_year}
+  agent: cover_song_researcher
+
+cover_description_task:
+  description: >
+    Using the research provided, create a YouTube description specifically for a cover version of "{song_name}" by "{cover_artist}" and guitarist "{guitarist}".
+    
+    CRITICAL: Your response must ONLY contain the final YouTube description text. Do NOT include any thoughts, reasoning, or explanations. Start directly with the first section.
+    
+    The description should ONLY include these specific sections in this exact format:
+    
+    1. *Original Song Credits:* section with Song, Original Singers, Music, Lyrics, Film, Music Label
+    2. *Connect with us!* section with:
+       - Ryan Dsouza (Vocals): Only website link https://www.ryandsouza.org/
+       - Diganth Jagadish (Guitar): Only Instagram link https://www.instagram.com/diganth_jagadish/
+    3. Hashtags section with 20-25 comprehensive hashtags including:
+       - Song name variations (#DilDooba #Khakee)
+       - Original artists (#SonuNigam #ShreyaGhoshal)
+       - Music creators (#RamSampath #SameerAnjaan)
+       - Music label (#TipsMusic)
+       - Cover-specific terms (#CoverSong #AcousticCover #UnpluggedMusic #BollywoodCover)
+       - Genre tags (#IndianMusic #RomanticSong #NostalgiaMusic)
+       - Artist names (#RyanDsouzaMusic #DiganthJagadish)
+       - Trending terms (#Music{current_year} #LiveMusic #GuitarCover #AcousticSessions #CoverArtist)
+    4. *Copyright Disclaimer:* section with proper attribution and YouTube Content ID mention
+    
+    IMPORTANT FORMATTING RULES:
+    - Use single asterisks (*text*) for bold formatting, NOT double asterisks
+    - No thoughts, explanations, or reasoning in your output
+    - Start directly with "*Original Song Credits:*"
+    - Include comprehensive hashtags (20-25 tags)
+  expected_output: >
+    ONLY the final YouTube description text with these 4 sections:
+    1. Original Song Credits with proper attribution
+    2. Connect with us section with specified links only
+    3. Comprehensive hashtags line (20-25 hashtags)
+    4. Copyright disclaimer with Content ID mention
+    
+    NO thoughts, reasoning, or explanations should be included. Output should start directly with "*Original Song Credits:*"
+  agent: cover_seo_specialist
