@@ -32,14 +32,37 @@ pip install uv
 
 Next, navigate to your project directory and install the dependencies:
 
-(Optional) Lock the dependencies and install them by using the CLI command:
 ```bash
-crewai install
+cd description
+uv pip install -e .
 ```
 
-### Customizing
+### AI Model Setup
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+**Choose your AI model and set up API keys:**
+
+1. **Quick Setup** (Recommended):
+   ```bash
+   python setup_api_key.py
+   ```
+   This interactive script will help you configure OpenAI, Gemini, Claude, or local models.
+
+2. **Manual Setup**:
+   Create a `.env` file in the `description` directory with your API key:
+   ```bash
+   # For OpenAI (default)
+   OPENAI_API_KEY=your_openai_api_key_here
+   
+   # For Google Gemini
+   GOOGLE_API_KEY=your_google_api_key_here
+   LLM_MODEL=gemini-pro
+   
+   # For Anthropic Claude
+   ANTHROPIC_API_KEY=your_anthropic_api_key_here
+   LLM_MODEL=claude-3-sonnet-20240229
+   ```
+
+📖 **See `AI_MODEL_SETUP.md` for detailed configuration options and model comparisons.**
 
 - Modify `src/description/config/agents.yaml` to customize the cover research and SEO agents
 - Modify `src/description/config/tasks.yaml` to adjust cover-specific research and description format
@@ -48,13 +71,31 @@ crewai install
 
 ## Running the Project
 
-### Basic Usage (with default example)
+### 🌐 Web Interface (Recommended)
+
+Start the beautiful web interface for an intuitive experience:
+
+```bash
+# Start the web app
+python web_app.py
+
+# Or use the startup script
+python start_web_app.py
+```
+
+Then open your browser to: **http://localhost:5000**
+
+📖 **See `WEB_README.md` for detailed web interface documentation.**
+
+### 💻 Command Line Interface
+
+#### Basic Usage (with default example)
 
 ```bash
 $ crewai run
 ```
 
-### Custom Cover Song
+#### Custom Cover Song
 
 To generate a description for your specific cover:
 
@@ -69,7 +110,7 @@ $ python src/description/main.py "Billie Jean by Michael Jackson" "MyMusicChanne
 $ python src/description/main.py "Bohemian Rhapsody" "YourArtistName"
 ```
 
-### Programmatic Usage
+#### Programmatic Usage
 
 ```python
 from description.main import generate_cover_description
